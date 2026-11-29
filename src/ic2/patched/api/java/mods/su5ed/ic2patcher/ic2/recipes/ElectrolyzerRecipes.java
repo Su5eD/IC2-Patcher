@@ -26,7 +26,7 @@ public class ElectrolyzerRecipes {
         try {
             input = IC2ConfigUtil.getFluidStack(value.name, true);
         } catch (Exception ex) {
-            throw new Config.ParseException("invalid key", value, ex);
+            throw new Config.ParseException("Parsing error on recipe input", value, ex);
         }
 
         if (input == null) {
@@ -84,7 +84,7 @@ public class ElectrolyzerRecipes {
                 output.add(out);
             }
         } catch (Exception e) {
-            throw new Config.ParseException("Invalid output ", value, e);
+            throw new Config.ParseException("Parsing error on recipe output", value, e);
         }
 
         if (EUaTick < 0)

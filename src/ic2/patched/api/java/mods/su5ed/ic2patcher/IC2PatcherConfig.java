@@ -115,7 +115,7 @@ public class IC2PatcherConfig extends net.minecraftforge.common.config.Configura
     }
 
     /**
-     * Adds default values for keys added to the original IC2 Config.
+     * Adds/removes default values for keys added to the original IC2 Config.
      * @param config Configuration to modify.
      * @implSpec Most configuration options should be specified in the IC2-Patcher configuration directly.
      * This extension is for configuration options that extend/fix IC2 config issues
@@ -126,6 +126,23 @@ public class IC2PatcherConfig extends net.minecraftforge.common.config.Configura
         config.set("balance/energy/heatgenerator/semiFluidCreosote", 1.0f);
         config.getSub("balance/energy/generator").sort();
         config.getSub("balance/energy/heatgenerator").sort();
+        handleRecipeIniChanges(config);
+    }
+
+    /**
+     * Used to translate old configuration values from the currently loaded config to new values.
+     * @param config currently loaded main configuration file.
+     */
+    public static void upgradeIC2Config(Config config) {
+        handleRecipeIniChanges(config);
+    }
+
+    private static void handleRecipeIniChanges(Config config) {
+        if (IC2PatcherConfig.get().useRecipeInis) {
+            config.remove("balance/fermenter/need_amount_biomass_per_run");
+            config.remove("balance/fermenter/output_amount_biogas_per_run");
+            config.remove("balance/fermenter/hU_per_run");
+        }
     }
 
     protected static void set(IC2PatcherConfig config) {

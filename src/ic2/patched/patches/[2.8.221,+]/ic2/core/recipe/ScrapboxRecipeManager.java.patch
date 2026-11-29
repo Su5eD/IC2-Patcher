@@ -1,0 +1,12 @@
+--- a/ic2/core/recipe/ScrapboxRecipeManager.java
++++ b/ic2/core/recipe/ScrapboxRecipeManager.java
+@@ -39,7 +39,8 @@
+    }
+ 
+    public static void load() {
+-      ((ScrapboxRecipeManager)Recipes.scrapboxDrops).addBuiltinDrops();
++       // Patch: Remove hard-coded recipes from machines and move them to recipe .ini configuration. See #43.
++//      ((ScrapboxRecipeManager)Recipes.scrapboxDrops).addBuiltinDrops();
+    }
+ 
+    private ScrapboxRecipeManager() {

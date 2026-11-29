@@ -19,3 +19,11 @@
        } catch (Exception var2) {
           throw new RuntimeException("Error loading base config", var2);
        }
+@@ -91,5 +96,7 @@
+       if (config.get("misc/maxAudioSourceCount") != null) {
+          config.get("audio/maxSourceCount").set(config.remove("misc/maxAudioSourceCount").getInt());
+       }
++
++      IC2PatcherConfig.upgradeIC2Config(config);
+    }
+ }

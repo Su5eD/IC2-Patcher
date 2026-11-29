@@ -1,18 +1,32 @@
 --- a/ic2/core/block/machine/tileentity/TileEntityFermenter.java
 +++ b/ic2/core/block/machine/tileentity/TileEntityFermenter.java
-@@ -70,14 +70,7 @@
+@@ -27,6 +27,8 @@
+ import ic2.core.util.ConfigUtil;
+ import java.util.EnumSet;
+ import java.util.Set;
++
++import mods.su5ed.ic2patcher.IC2PatcherConfig;
+ import net.minecraft.client.gui.GuiScreen;
+ import net.minecraft.entity.player.EntityPlayer;
+ import net.minecraft.nbt.NBTTagCompound;
+@@ -70,7 +72,8 @@
  
     public static void init() {
        Recipes.fermenter = new FermenterRecipeManager();
 -      Recipes.fermenter
--         .addRecipe(
--            FluidName.biomass.getName(),
--            ConfigUtil.getInt(MainConfig.get(), "balance/fermenter/need_amount_biomass_per_run"),
--            ConfigUtil.getInt(MainConfig.get(), "balance/fermenter/hU_per_run"),
--            FluidName.biogas.getName(),
--            ConfigUtil.getInt(MainConfig.get(), "balance/fermenter/output_amount_biogas_per_run")
--         );
 +      // Patch: Remove hard-coded recipes from machines and move them to recipe .ini configuration. See #43.
-    }
- 
-    @Override
++      if (!IC2PatcherConfig.get().useRecipeInis) Recipes.fermenter
+          .addRecipe(
+             FluidName.biomass.getName(),
+             ConfigUtil.getInt(MainConfig.get(), "balance/fermenter/need_amount_biomass_per_run"),
+@@ -161,7 +164,9 @@
+          if (this.heatBuffer == 0) {
+             return 0.0;
+          } else {
+-            double maxHeatBuff = ConfigUtil.getInt(MainConfig.get(), "balance/fermenter/hU_per_run");
++            // Patch: Removal of hard-coded recipes and related configs makes this crash.
++            // When using .ini configuration, replace this with default value: 4000.
++            double maxHeatBuff = IC2PatcherConfig.get().useRecipeInis? 4000: ConfigUtil.getInt(MainConfig.get(), "balance/fermenter/hU_per_run");
+             if (this.inputTank.getFluid() != null) {
+                IFermenterRecipeManager.FermentationProperty fp = Recipes.fermenter.getFermentationInformation(this.inputTank.getFluid().getFluid());
+                if (fp != null) {

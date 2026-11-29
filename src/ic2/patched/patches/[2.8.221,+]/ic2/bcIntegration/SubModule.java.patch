@@ -1,0 +1,17 @@
+--- a/ic2/bcIntegration/SubModule.java
++++ b/ic2/bcIntegration/SubModule.java
+@@ -8,10 +8,13 @@
+ import ic2.core.item.type.CropResItemType;
+ import ic2.core.ref.ItemName;
+ import ic2.core.util.ConfigUtil;
++import mods.su5ed.ic2patcher.IC2PatcherConfig;
+ 
+ public class SubModule {
+    public static boolean init() {
+-      if (ConfigUtil.getBool(MainConfig.get(), "compat/buildcraft/enableBuildcraftFuels")) {
++
++      // Patch: Remove hard-coded recipes from machines and move them to recipe .ini configuration. See #43.
++      if (!IC2PatcherConfig.get().useRecipeInis && ConfigUtil.getBool(MainConfig.get(), "compat/buildcraft/enableBuildcraftFuels")) {
+          TileEntityCanner.addBottleRecipe(
+             ItemName.crop_res.getItemStack(CropResItemType.oil_berry), 4, ItemName.fluid_cell.getItemStack(), ItemName.fluid_cell.getItemStack("oil")
+          );

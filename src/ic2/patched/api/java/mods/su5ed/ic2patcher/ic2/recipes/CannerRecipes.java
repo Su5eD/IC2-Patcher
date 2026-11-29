@@ -17,7 +17,7 @@ import java.util.List;
 import static ic2.core.init.Rezepte.splitWhitespace;
 
 public class CannerRecipes {
-    static boolean loadEnrichRecipe(Config.Value value, ICannerEnrichRecipeManager machine, boolean lastAttempt) {
+    static boolean loadEnrichRecipe(Config.Value value, ICannerEnrichRecipeManager manager, boolean lastAttempt) {
         IRecipeInput additive;
         FluidStack output;
         FluidStack input;
@@ -37,7 +37,7 @@ public class CannerRecipes {
                 additive = ConfigUtil.asRecipeInputWithAmount(additiveStr);
             }
         } catch (Exception ex) {
-            throw new Config.ParseException("invalid key", value, ex);
+            throw new Config.ParseException("Parsing error on recipe input", value, ex);
         }
 
         if (input == null || additive == null) {
@@ -50,7 +50,7 @@ public class CannerRecipes {
                     additive == null? " " + additiveStr: ""
                 );
             } else {
-                IC2Recipes.pendingRecipes.add(() -> loadEnrichRecipe(value, machine, true));
+                IC2Recipes.pendingRecipes.add(() -> loadEnrichRecipe(value, manager, true));
             }
 
             return false;
@@ -67,7 +67,7 @@ public class CannerRecipes {
                         value.name
                     );
                 } else {
-                    IC2Recipes.pendingRecipes.add(() -> loadEnrichRecipe(value, machine, true));
+                    IC2Recipes.pendingRecipes.add(() -> loadEnrichRecipe(value, manager, true));
                 }
 
                 return false;
@@ -80,17 +80,17 @@ public class CannerRecipes {
 //                }
 //            }
         } catch (Exception e) {
-            throw new Config.ParseException("Invalid output ", value, e);
+            throw new Config.ParseException("Parsing error on recipe output", value, e);
         }
 
-        if (machine.addRecipe(new ICannerEnrichRecipeManager.Input(input, additive), output, null, false)) {
+        if (manager.addRecipe(new ICannerEnrichRecipeManager.Input(input, additive), output, null, false)) {
             return true;
         } else {
             throw new Config.ParseException("Conflicting recipe", value);
         }
     }
 
-    static boolean loadBottleRecipe(Config.Value value, ICannerBottleRecipeManager machine, boolean lastAttempt) {
+    static boolean loadBottleRecipe(Config.Value value, ICannerBottleRecipeManager manager, boolean lastAttempt) {
         IRecipeInput container;
         IRecipeInput fill;
         ItemStack output;
@@ -113,7 +113,7 @@ public class CannerRecipes {
                 fill = ConfigUtil.asRecipeInputWithAmount(fillStr);
             }
         } catch (Exception ex) {
-            throw new Config.ParseException("invalid key", value, ex);
+            throw new Config.ParseException("Parsing error on recipe input", value, ex);
         }
 
         if (container == null || fill == null) {
@@ -126,7 +126,7 @@ public class CannerRecipes {
                     fill == null? " " + fillStr: ""
                 );
             } else {
-                IC2Recipes.pendingRecipes.add(() -> loadBottleRecipe(value, machine, true));
+                IC2Recipes.pendingRecipes.add(() -> loadBottleRecipe(value, manager, true));
             }
 
             return false;
@@ -144,7 +144,7 @@ public class CannerRecipes {
                         value.name
                     );
                 } else {
-                    IC2Recipes.pendingRecipes.add(() -> loadBottleRecipe(value, machine, true));
+                    IC2Recipes.pendingRecipes.add(() -> loadBottleRecipe(value, manager, true));
                 }
 
                 return false;
@@ -156,10 +156,10 @@ public class CannerRecipes {
                 }
             }
         } catch (Exception e) {
-            throw new Config.ParseException("generic parse error", value, e);
+            throw new Config.ParseException("Parsing error on recipe output", value, e);
         }
 
-        if (machine.addRecipe(new ICannerBottleRecipeManager.Input(container, fill), output, null, false)) {
+        if (manager.addRecipe(new ICannerBottleRecipeManager.Input(container, fill), output, null, false)) {
             return true;
         } else {
             throw new Config.ParseException("Conflicting recipe", value);

@@ -1,14 +1,16 @@
 --- a/ic2/core/block/generator/tileentity/TileEntitySemifluidGenerator.java
 +++ b/ic2/core/block/generator/tileentity/TileEntitySemifluidGenerator.java
-@@ -10,6 +10,7 @@
+@@ -10,7 +10,9 @@
  import ic2.core.init.MainConfig;
  import ic2.core.network.GuiSynced;
  import ic2.core.profile.NotClassic;
 +import ic2.core.util.Config;
  import ic2.core.util.ConfigUtil;
++import mods.su5ed.ic2patcher.IC2PatcherConfig;
  import net.minecraftforge.fluids.FluidStack;
  import net.minecraftforge.fluids.FluidTank;
-@@ -31,27 +32,38 @@
+ 
+@@ -31,27 +33,40 @@
  
     public static void init() {
        Recipes.semiFluidGenerator = new SemiFluidFuelManager();
@@ -33,6 +35,8 @@
 -      }
 -
 -      addFuel("ic2creosote", 3L, 8L);
++      // Patch: Remove hard-coded recipes from machines and move them to recipe .ini configuration. See #43.
++      if (IC2PatcherConfig.get().useRecipeInis) return;
 +      // Patch: Make energy yield get affected by the configuration values.
 +      float modifier = ConfigUtil.getFloat(MainConfig.get(), "balance/energy/generator/semiFluidOil");
 +      if (modifier > 0.0F) {

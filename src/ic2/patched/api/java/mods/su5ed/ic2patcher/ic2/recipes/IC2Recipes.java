@@ -32,12 +32,16 @@ public class IC2Recipes {
         Config cannerEnrich = new Config("canner enrichment recipes");
         Config cannerBottle = new Config("canner bottling recipes");
         Config electrolyzer = new Config("electrolyzer recipes");
+        Config amplification = new Config("amplification recipes");
+        Config scrapbox = new Config("Scrapbox drops");
         Config fermenter = new Config("fermenter recipes");
 
         try {
             cannerEnrich.load(getConfigFile("canner_enrich"));
             cannerBottle.load(getConfigFile("canner_bottle"));
             electrolyzer.load(getConfigFile("electrolyzer"));
+            amplification.load(getConfigFile("amplification"));
+            scrapbox.load(getConfigFile("scrapbox"));
             fermenter.load(getConfigFile("fermenter"));
         } catch (Exception e) {
             IC2.log.warn(LogCategory.Recipe, e, "Recipe loading failed.");
@@ -47,13 +51,16 @@ public class IC2Recipes {
         if (IC2VersionExtractor.checkVersion("2.8.164-ex112"))
             cannerEnrich.remove("Fluid:water ic2:dust#milk");
 
+        // The random? hoe event thing. Ask IC2-devs but on default configs it acts the same.
+        Config.Value hoe;
+        if (IC2.suddenlyHoes && (hoe = scrapbox.get("minecraft:wooden_hoe")) != null && Objects.equals(hoe.value, "5.01"))
+            hoe.set("9001.0");
+
         loadRecipes(cannerEnrich, Recipes.cannerEnrich, CannerRecipes::loadEnrichRecipe);
         loadRecipes(cannerBottle, Recipes.cannerBottle, CannerRecipes::loadBottleRecipe);
         loadRecipes(electrolyzer, Recipes.electrolyzer, ElectrolyzerRecipes::loadRecipe);
-        loadRecipesConditional(fermenter, Recipes.fermenter, FermenterRecipes::loadRecipe);
-        loadRecipesConditional(fermenter, Recipes.fermenter, FermenterRecipes::loadRecipe);
-        loadRecipesConditional(fermenter, Recipes.fermenter, FermenterRecipes::loadRecipe);
-        loadRecipesConditional(fermenter, Recipes.fermenter, FermenterRecipes::loadRecipe);
+        loadRecipes(amplification, Recipes.matterAmplifier, MatterAmplifierRecipes::loadRecipe);
+        loadRecipes(scrapbox, Recipes.scrapboxDrops, ScrapboxRecipes::loadRecipe);
         loadRecipesConditional(fermenter, Recipes.fermenter, FermenterRecipes::loadRecipe);
     }
 
