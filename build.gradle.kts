@@ -102,6 +102,13 @@ dependencies {
     runtimeOnly(fg.deobf(group = "curse.maven", name = "rf-270789", version = "2920436"))
     runtimeOnly(fg.deobf(group = "curse.maven", name = "ae2-223794", version = "2747063"))
     runtimeOnly(fg.deobf(group = "curse.maven", name = "flux_networks-248020", version = "3178199"))
+    // #44 - Project Red ores incorrectly mined by the miner
+    runtimeOnly(fg.deobf(group = "curse.maven", name = "project_red_base-228702", version = "2745545"))
+    runtimeOnly(fg.deobf(group = "curse.maven", name = "project_red_world-229049", version = "2745551"))
+    runtimeOnly(fg.deobf(group = "curse.maven", name = "forge_multipart_cbe-258426", version = "2755790"))
+    runtimeOnly(fg.deobf(group = "curse.maven", name = "pmrjtpcore-229002", version = "2735197"))
+    runtimeOnly(fg.deobf(group = "curse.maven", name = "pmrjtpcore-229002", version = "2735197"))
+    runtimeOnly(fg.deobf(group = "curse.maven", name = "cclib-242818", version = "2779848"))
     // #36 - Universal Tweaks Fast Language Change breaks IC2.
 //    runtimeOnly(fg.deobf(group = "curse.maven", name = "mixin-booter-419286", version = "7049694"))
 //    runtimeOnly(fg.deobf(group = "curse.maven", name = "configanytime-870276", version = "5212709"))
